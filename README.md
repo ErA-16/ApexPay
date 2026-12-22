@@ -70,7 +70,7 @@ flowchart LR
 
 Business errors are small named exceptions, each tied to one status code. The mapping lives in one place, and a test pins it.
 
-## Does it hold up? 🧪
+## Verification 🧪
 
 ```bash
 dotnet test ApexPay.Test/ApexPay.Test.csproj
