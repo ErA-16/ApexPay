@@ -53,6 +53,13 @@ Services      the rules and transactions, behind interfaces
 Database      the last line of defence
 ```
 
+```mermaid
+flowchart LR
+    Web["React 19 web app"] -->|"JWT bearer"| API["ASP.NET Core API<br/>controllers and services"]
+    API --> DB[("PostgreSQL (Neon)<br/>wallets, ledger, transfers, idempotency keys")]
+    API -. password reset .-> Mail["SMTP / Brevo"]
+```
+
 | | |
 |---|---|
 | API | ASP.NET Core (.NET 10), EF Core, Npgsql |
@@ -65,7 +72,16 @@ Business errors are small named exceptions, each tied to one status code. The ma
 
 ## Does it hold up? 🧪
 
+```bash
+dotnet test ApexPay.Test/ApexPay.Test.csproj
+```
+
 About 51 integration tests run the real API against a real PostgreSQL database. They cover funding with retries, transfers, checkout, refunds, the refund wallet, amount rules, login, password reset, the rate limit, and the ledger balance check. Point the connection string at a separate Neon branch before running them.
+
+- [`IntegrationTests.cs`](ApexPay.Test/IntegrationTests.cs) — wallets, idempotent funding, transfers, checkout, refunds, ledger balance check and amount rules
+- [`AuthTests.cs`](ApexPay.Test/AuthTests.cs) — sign-up, login, password reset, token access and wallet ownership
+- [`RateLimitTests.cs`](ApexPay.Test/RateLimitTests.cs) — login rate limit
+- [`ExceptionContractTests.cs`](ApexPay.Test/ExceptionContractTests.cs) — business errors map to the documented status codes
 
 ## Not done yet 🚧
 
